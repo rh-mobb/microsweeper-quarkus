@@ -5,6 +5,10 @@ import java.util.Map;
 
 import com.redhat.developers.microsweeper.model.Score;
 
+import org.eclipse.microprofile.config.inject.ConfigProperty;
+
+import jakarta.inject.Inject;
+
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.GetItemRequest;
 import software.amazon.awssdk.services.dynamodb.model.PutItemRequest;
@@ -22,8 +26,12 @@ public class AbstractService {
     public static final String SCORE_TIME_COL = "time";
     public static final String SCORE_SUCCESS_COL = "success";
 
+    @Inject
+    @ConfigProperty(name = "dynamodb.table", defaultValue = "score")
+    String tableName;
+
     public String getTableName() {
-        return "score";
+        return tableName;
     }
 
     protected ScanRequest scanRequest() {
